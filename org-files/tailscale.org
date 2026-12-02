@@ -6,3 +6,11 @@
 #+date: <2026-12-02>
 #+filetags: 
 
+** Instalación en DS216+
+- Instalar Tailscale desde el centro de paquetes, instalación manual
+  - https://pkgs.tailscale.com/stable/#spks (tailscale-x86_64-1.104.7-600104007-dsm6.spk: 64-bit x86 (amd64))
+- Acceder via ssh
+- Subir privilegios ~sudo -i~
+- Ejecutar el comando ~tailscale up --login-server=https://tailscale.tejelonsos.es~
+  
+
