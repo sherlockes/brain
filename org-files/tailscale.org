@@ -1,0 +1,8 @@
+:PROPERTIES:
+:ID:       621de2d2-4647-48c2-a0d2-d74f98f14c8d
+:END:
+#+title: tailscale
+#+STARTUP: overview
+#+date: <2026-12-02>
+#+filetags: 
+
