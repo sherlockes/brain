@@ -3,12 +3,19 @@
 :END:
 #+title: tailscale
 #+STARTUP: overview
-#+date: <2026-12-02>
+#+date: <2026-12-03>
 #+filetags: 
 
-** Instalación en DS216+
+** Instalación en DS216+ con DSM 6
 - Instalar Tailscale desde el centro de paquetes, instalación manual
   - https://pkgs.tailscale.com/stable/#spks (tailscale-x86_64-1.104.7-600104007-dsm6.spk: 64-bit x86 (amd64))
+- Acceder via ssh
+- Subir privilegios ~sudo -i~
+- Ejecutar el comando ~tailscale up --login-server=https://tailscale.tejelonsos.es~
+
+** Instalación en DS920+ con DSM 7
+- Instalar Tailscale desde el centro de paquetes , instalación manual
+  - https://pkgs.tailscale.com/stable/#spks (tailscale-x86_64-1.106.3-700106003-dsm7.spk: 64-bit x86 (amd64))
 - Acceder via ssh
 - Subir privilegios ~sudo -i~
 - Ejecutar el comando ~tailscale up --login-server=https://tailscale.tejelonsos.es~
