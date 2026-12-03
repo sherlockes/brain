@@ -24,10 +24,10 @@
 - Añadir al servidor ~sudo tailscale up --login-server https://tailscale.tejelonsos.es~
 
 ** Añadir máquina al servidor
-*** Obtener llave para acceder a headplane
+- Obtener llave para acceder a headplane
 ~docker exec headscale headscale apikeys create --expiration 90d~
-*** Acceder a [[eww:https://tailscale.tejelonsos.es/admin/machines][headplane]]
-*** Pegar hskey-authreq
+- Acceder a [[eww:https://tailscale.tejelonsos.es/admin/machines][headplane]]
+- Pegar hskey-authreq
 
   
 
