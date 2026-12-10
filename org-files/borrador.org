@@ -9,53 +9,6 @@
 Esta es una nota borrador donde dejar las notas en las que estoy trabajando.
 
 -----
-  Por qué ocurre esto en tu configuración HDMI
-
-  1. El sistema y la pantalla de login sí están funcionando, pero el HDMI no muestra imagen hasta que entra Cinnamon
-      • En los arranques registrados (journalctl), lightdm y slick-greeter arrancan en ~5 segundos y reciben teclado con normalidad (en el arranque -4, por ejemplo, estuviste 215 segundos en el login antes
-      de escribir la contraseña y funcionó a la primera).
-      • No hay errores ni cierres en /var/log/Xorg.0.log ni en la sesión de lightdm.
-  2. GRUB fuerza una resolución incorrecta (1920x1080) para ese monitor (1680x1050)
-      • En /etc/default/grub (editado el 2026-10-23) tienes:
-      GRUB_CMDLINE_LINUX_DEFAULT="quiet splash video=HDMI-A-1:1920x1080@60e"
-      • Sin embargo, tu monitor conectado en HDMI-A-1 es un LG M228WDP (de 2008), cuya resolución nativa/preferida según su EDID es 1680x1050 @ 59.88 Hz (119.00 MHz), no 1920x1080 (1920x1080 solo está en
-      el bloque CEA de TV junto con 1920x1080i, que el driver i915 rechaza en cada sondeo con User-defined mode not supported: "1920x1080i").
-      • Con ese parámetro:
-	  1. A los ~3.75 s, el kernel (i915) fuerza el HDMI a 1920x1080p (/sys/class/graphics/fb0/modes = U:1920x1080p-0).
-	  2. A los ~4.73 s, Xorg (lightdm) ignora esa resolución y cambia HDMI-1 de golpe a 1680x1050.
-	  3. Durante la espera en el login se producen re-sondeos de EDID en Xorg.0.log (22.5 s en este arranque, 13.3 s en el anterior), señal de que el enlace HDMI con el M228WDP no termina de enganchar
-	  o re-negocia tras ese cambio brusco UEFI -> 1920x1080 forzado -> 1680x1050.
-
-  3. Por qué solo aparece el escritorio tras loguearte
-      • En cuanto introduces la contraseña (~47 s en este arranque; ~216 s en el arranque -4), Cinnamon (cinnamon-settings-daemon + muffin) aplica ~/.config/cinnamon-monitors.xml (que fija HDMI-1 como
-      primario a 1680x1050 @ 59.88 Hz y deshabilita DP-1) y arranca el compositor OpenGL.
-      • Esa reconfiguración explícita vía XRandR + envío continuo de frames fuerza un nuevo modeset en HDMI-1, tras el cual el monitor sincroniza pasado unos segundos y muestra el escritorio.
-
-  ──────
-  Cómo corregirlo (requiere sudo en el equipo)
-
-  No he tocado archivos de sistema porque sudo pide contraseña. Los pasos recomendados por orden son:
-
-  1. Corregir o quitar el parámetro video= de GRUB (para que el kernel no fuerce 1920x1080 sobre un monitor 1680x1050):
-  Edita /etc/default/grub y prueba primero quitando video=HDMI-A-1:1920x1080@60e:
-    GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
-  (Si prefieres ver el arranque en texto y evitar también el cambio gráfico de Plymouth, prueba "" en lugar de "quiet splash". Si sigues necesitando forzar el HDMI encendido desde el kernel, usa su
-  resolución nativa: video=HDMI-A-1:1680x1050@60e, y opcionalmente i915.fastboot=1).
-  Después ejecuta:
-    sudo update-grub
-    sudo reboot
-
-  2. Si tras corregir GRUB sigue sin verse la pantalla de login de lightdm:
-      • Puede que el M228WDP necesite que Xorg en LightDM aplique explícitamente el modo vía xrandr (como hace Cinnamon al entrar), o usar el segundo modo 1680x1050 del EDID (59.95 Hz estándar de 146.25
-      MHz en lugar de 59.88 Hz reduced blanking de 119 MHz). Se puede automatizar en /etc/lightdm/lightdm.conf.d/ con un display-setup-script:
-	[Seat:*]
-	display-setup-script=/usr/bin/xrandr --output HDMI-1 --primary --mode 1680x1050 --rate 59.95
-
-      • También tienes instalados kernels anteriores (6.17.0-35-generic y 6.14.0-37-generic además del 7.0.0-44-generic actual); si tras quitar video=HDMI-A-1:1920x1080@60e el problema persistiera, merece
-      la pena comprobar si en 6.17 ocurre igual (en /etc/default/grub puedes poner GRUB_TIMEOUT_STYLE=menu y GRUB_TIMEOUT=3 para poder elegir kernel si lo pruebas).
------
-
------
 Te lo dejo desglosado en dos pasos muy sencillos dentro de la terminal de
   uberco (sherlockes@uberco:~$):
 
