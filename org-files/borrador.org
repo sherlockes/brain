@@ -8,7 +8,7 @@
 
 Esta es una nota borrador donde dejar las notas en las que estoy trabajando.
 
----
+-----
   Por qué ocurre esto en tu configuración HDMI
 
   1. El sistema y la pantalla de login sí están funcionando, pero el HDMI no muestra imagen hasta que entra Cinnamon
