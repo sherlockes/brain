@@ -53,9 +53,9 @@ Esta es una nota borrador donde dejar las notas en las que estoy trabajando.
 
       • También tienes instalados kernels anteriores (6.17.0-35-generic y 6.14.0-37-generic además del 7.0.0-44-generic actual); si tras quitar video=HDMI-A-1:1920x1080@60e el problema persistiera, merece
       la pena comprobar si en 6.17 ocurre igual (en /etc/default/grub puedes poner GRUB_TIMEOUT_STYLE=menu y GRUB_TIMEOUT=3 para poder elegir kernel si lo pruebas).
----
+-----
 
----
+-----
 Te lo dejo desglosado en dos pasos muy sencillos dentro de la terminal de
   uberco (sherlockes@uberco:~$):
 
@@ -97,7 +97,7 @@ Te lo dejo desglosado en dos pasos muy sencillos dentro de la terminal de
     cat /sys/class/net/enp2s0/device/power/wakeup
     grep 02:00.0 /proc/acpi/wakeup
 
----
+-----
 
 [[https://github.com/LibreTranslate/LibreTranslate][Libre Translate]]
 
