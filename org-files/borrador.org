@@ -9,46 +9,6 @@
 Esta es una nota borrador donde dejar las notas en las que estoy trabajando.
 
 -----
-Te lo dejo desglosado en dos pasos muy sencillos dentro de la terminal de
-  uberco (sherlockes@uberco:~$):
-
-  1. Activar WoL en este momento
-
-  Copia y pega esta línea, pulsa Enter e introduce tu contraseña de sudo:
-    sudo ethtool -s enp2s0 wol g
-
-  (No mostrará nada en pantalla si todo va bien).
-  ──────
-  2. Crear el archivo para que siga activado tras reiniciar
-
-  La forma más clara es abrir el editor nano:
-
-    sudo nano /etc/systemd/network/10-enp2s0-wol.link
-
-  Dentro del editor, pega exactamente este contenido:
-
-    [Match]
-    MACAddress=00:e0:4c:4b:9e:8c
-    
-    [Link]
-    NamePolicy=keep kernel database onboard slot path
-    AlternativeNamesPolicy=database onboard slot path
-    MACAddressPolicy=persistent
-    WakeOnLan=magic
-
-  Para guardar y salir de nano:
-
-  1. Pulsa Ctrl + O y luego Enter (para guardar).
-  2. Pulsa Ctrl + X (para salir).
-  ──────
-  3. Comprobar que quedó bien
-
-  Ejecuta esto para verificarlo (o avísame cuando termines el paso 2 y reviso
-  yo por SSH lo que sea accesible):
-
-    sudo ethtool enp2s0 | grep -i wake
-    cat /sys/class/net/enp2s0/device/power/wakeup
-    grep 02:00.0 /proc/acpi/wakeup
 
 -----
 
