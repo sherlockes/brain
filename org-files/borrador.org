@@ -34,3 +34,5 @@ Esta es una nota borrador donde dejar las notas en las que estoy trabajando.
 [[https://hermes-agent.nousresearch.com/marketplace/antigravity-oauth]]
 
 [[https://solidcraft.io/][SolidCraft: free, open-source parametric 3D CAD]]
+
+[[https://github.com/felixilgatto/ha-wg-easy][GitHub - felixilgatto/ha-wg-easy: Home Assistant OS add-on embedding WG-Easy: WireGuard VPN with the WG-Easy web UI as a sidebar panel via Ingress. · GitHub]]
