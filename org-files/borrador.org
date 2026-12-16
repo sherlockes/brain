@@ -4,7 +4,8 @@
 #+title: borrador
 #+STARTUP: overview
 #+date: <2026-09-28>
-#+filetags: 
+#+filetags:
+#TOC: true 
 
 Esta es una nota borrador donde dejar las notas en las que estoy trabajando.
 
