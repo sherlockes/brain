@@ -3,7 +3,7 @@
 :END:
 #+title: tailscale
 #+STARTUP: overview
-#+date: <2026-12-03>
+#+date: <2026-12-17>
 #+filetags: 
 
 ** Instalación en DS216+ con DSM 6
@@ -23,7 +23,7 @@
 - Instalar Tailscale ~curl -fsSL https://tailscale.com/install.sh | sh~
 - Añadir al servidor ~sudo tailscale up --login-server https://tailscale.tejelonsos.es~
 
-** Añadir máquina al servidor
+** Añadir máquina al servidor con Headplane
 - Obtener llave para acceder a headplane
 ~docker exec headscale headscale apikeys create --expiration 90d~
 - Acceder a [[eww:https://tailscale.tejelonsos.es/admin/machines][headplane]]
