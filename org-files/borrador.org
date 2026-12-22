@@ -43,3 +43,5 @@ Esta es una nota borrador donde dejar las notas en las que estoy trabajando.
 
 [[https://hostmon.tejelonsos.es/][HostMon · Monitor de Redes]]
 https://hostmon.tejelonsos.es/
+
+[[https://hostmon.tejelonsos.es/][HostMon · Monitor de Redes]]
