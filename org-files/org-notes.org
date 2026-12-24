@@ -1,0 +1,164 @@
+:PROPERTIES:
+:ID:       bdde68fd-3fb5-4283-bf12-25c4379493ee
+:END:
+#+title: org-notes
+#+STARTUP: overview
+#+date: 2026-12-24
+#+filetags: :project:android:org-roam:
+#+TOC: headlines 2
+
+* Descripción
+
+Org Notes es una aplicación Android nativa (Kotlin, sin AndroidX) para
+trabajar con un repositorio de notas Org-Roam alojado en GitHub,
+directamente desde el móvil y sin servidor intermedio. Sustituye a la
+PWA de [[id:c22a5560-308e-40a4-8d23-225f4211de19][vps config]] (notas.tejelonsos.es, protegida con Basic Auth de
+Nginx Proxy Manager), que obligaba a meter la contraseña en el teléfono
+cada vez que se abría.
+
+- Código: [[https://github.com/sherlockes/org-notes][github.com/sherlockes/org-notes]] (público, solo código)
+- Notas: este repositorio (sherlockes/brain), carpeta ~org-files/~
+- Paquete Android: ~es.tejelonsos.orgnotes~, Android 11 o superior
+- Aspecto calcado de la PWA: paleta azul marino, tarjetas, vista en
+  árbol de dos columnas, lector con TOC y etiquetas como píldoras.
+
+** Funciones
+
+- Vista principal en árbol: cadena de navegación desde la nota de
+  inicio a la izquierda (con las notas huérfanas fijadas abajo) y
+  enlaces salientes de la nota activa a la derecha. La flecha ↗ abre
+  la nota en el lector renderizado a pantalla completa.
+- Lector Org nativo: encabezados, negrita (Org ~*así*~ y Markdown
+  ~**así**~), listas, tareas, enlaces entre notas y web, backlinks,
+  TOC renderizado con salto a cada sección, etiquetas como píldoras y
+  bloques de código como en la PWA (cabecera con el lenguaje, botón
+  Copiar, código rosa monoespaciado con scroll horizontal).
+- Lista y búsqueda (título, etiquetas, contenido y ruta) con barra de
+  etiquetas, en el menú ☰. Modo dos columnas lista+lector configurable.
+- Edición completa contra GitHub: editar, crear (con :ID: de Org-Roam)
+  y borrar notas, con borrador local persistente, aviso de cambios sin
+  guardar y diálogo de conflicto si la nota cambió en remoto.
+  Editor monoespaciado con scroll horizontal y barra de herramientas Org.
+- Captura al compartir: compartir un enlace a Org Notes lo guarda en
+  ~borrador.org~.
+- Sincronización incremental con caché local SQLite: solo descarga las
+  notas cuyo SHA cambió; lectura y búsqueda funcionan sin conexión.
+- Autoactualización desde el propio repositorio de código
+  (~version.json~ + APK en ~releases/~, con verificación SHA-256),
+  comprobada al arrancar la app.
+
+* Configuración
+
+** Token de GitHub (fine-grained)
+
+La app se conecta a GitHub con un token /fine-grained/ limitado al
+repositorio de notas. Se genera en
+[[https://github.com/settings/personal-access-tokens/new][github.com/settings/personal-access-tokens/new]]:
+
+- Nombre: ~Org Notes~
+- /Only select repositories/: el repositorio de notas (brain)
+- Permiso *Contents: Read and write* (nada más)
+- Caducidad a elegir; al caducar, se genera otro y se cambia en la app.
+
+El token se guarda cifrado en el móvil (AES-256-GCM con clave en el
+Keystore de Android) y solo se descifra tras huella o PIN, en cada uso.
+Nunca viaja por chat ni se sube a ningún repositorio.
+
+Si en vez de conectar un repositorio existente se crea uno nuevo desde
+la app, el token inicial necesita además acceso a todos los
+repositorios y permiso *Administration: Read and write*; después conviene
+sustituirlo por uno limitado al repositorio creado y revocar el primero.
+La propia app lo explica paso a paso en «¿Cómo consigo el token?».
+
+** Puesta en marcha
+
+1. Instalar el APK (primera vez, a mano; después se autoactualiza).
+2. Elegir «conectar repositorio existente»: propietario, repositorio,
+   rama (main), carpeta de notas (org-files) y el token.
+3. Sincronizar: descarga las notas a la caché local.
+4. En Ajustes, elegir la *nota de inicio* (raíz del árbol) y el modo
+   de dos columnas si se quiere.
+
+La configuración actual: sherlockes/brain, rama main, carpeta
+org-files, 58 notas sincronizadas.
+
+** Actualizaciones y firma
+
+Cada versión se publica en el repositorio de código con su APK firmado
+y el ~version.json~ actualizado; la app lo comprueba al arrancar y
+ofrece instalarla conservando datos y configuración. El APK se firma
+siempre con la misma clave (la misma que la app envoltorio de notas);
+perder esa clave impediría que las actualizaciones se instalaran sobre
+la app existente, así que su copia de seguridad es importante.
+
+* Evolución por versiones
+
+Todo el desarrollo, con Muse, entre el 23 y el 24 de diciembre de 2026,
+iterando sobre capturas del móvil.
+
+** v0.1.x — Fase 1 (23 dic)
+
+- v0.1.0: conectar o crear repositorio, sincronización incremental con
+  caché local, lista con buscador, lector Org nativo con enlaces y
+  backlinks, captura al compartir a ~borrador.org~, token cifrado tras
+  huella.
+- v0.1.1: guía paso a paso del token fine-grained para novatos, en el
+  README y dentro de la app.
+
+** v0.2.x — Aspecto PWA y autoactualización (23 dic)
+
+- v0.2.0: apariencia de la PWA de notas y autoactualización real desde
+  el repositorio (version.json + releases/org-notes.apk).
+- v0.2.1: modo dos columnas lista+lector y corrección de cierres
+  forzosos al abrir notas (bloques ~#+begin_src~ en minúsculas que no
+  se cerraban, sintaxis de shell ~[[ -f fichero ]]~ tomada por enlace,
+  notas grandes que saturaban memoria), con registro de último error
+  en Ajustes.
+
+** v0.3.x — Paridad visual y edición (23 dic)
+
+- v0.3.0: paridad visual completa con la PWA, nota de inicio
+  configurable y edición fase 2 (guardar, crear y borrar contra
+  GitHub, borradores locales, conflictos).
+- v0.3.1–v0.3.2: corrección del fallo de layout que dejaba la pantalla
+  sin notas en el POCO (cabecera fija anclada arriba).
+
+** v0.4.x — Vista en árbol y pulido de la barra (23–24 dic)
+
+- v0.4.0: la vista en árbol de la PWA pasa a ser la pantalla
+  principal, también en vertical; la nota de inicio es su raíz.
+- v0.4.1–v0.4.2: la flecha ↗ abre el lector renderizado; corrección
+  de la causa de que las notas con listas se vieran en crudo (índice
+  de grupo inexistente en la expresión regular de listas).
+- v0.4.3: fuera la línea de estado, versión bajo el título y editor
+  sin cuadro exterior.
+- v0.4.4: lector como la nota enlaces de la PWA: barra fina,
+  TOC renderizado con salto a sección, etiquetas como píldoras.
+- v0.4.5–v0.4.6: barra de nota a todo el ancho, sin botón atrás,
+  botones compactos e iconos flat monocromos, iguales en lector y
+  editor.
+- v0.4.7: cabecera «🧠 Org-Notes» con la versión al lado, sin usuario,
+  más baja; actualización solo al arrancar, sin opción en el menú.
+- v0.4.8: iconos redibujados (lápiz, I, disquete, llave fija) y editor
+  con scroll horizontal y letra más pequeña.
+- v0.4.9: los iconos se veían «en negrita» porque el grosor del trazo
+  se escalaba dos veces; corregido.
+
+** v0.5.x — Renderizado fino (24 dic)
+
+- v0.5.0: bloques de código como la PWA (cabecera BASH + Copiar,
+  código rosa con scroll horizontal, código en línea como píldora,
+  citas y tablas diferenciadas).
+- v0.5.1: salto de línea tras los encabezados seguidos sin línea en
+  blanco y negrita Markdown ~**así**~ reconocida.
+- v0.5.2: hueco antes del panel de backlinks (el margen se perdía al
+  añadir la vista).
+
+* Pendiente
+
+- Fase 3: grafo de notas, notas diarias, adjuntos e imágenes.
+- Verificar en uso real: guardar/crear/borrar contra GitHub, diálogo
+  de conflicto y recuperación de borrador tras cerrar la app.
+- Copia de seguridad de la clave de firma fuera del entorno de Muse.
+- Decidir si la PWA del VPS queda como cliente web opcional sobre el
+  mismo repositorio o se retira.
