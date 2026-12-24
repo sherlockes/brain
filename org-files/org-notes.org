@@ -164,6 +164,11 @@ iterando sobre capturas del móvil.
   columnas y la lista a pantalla completa.
 - Fichas de la lista más compactas, sin botones Ver/Editar: tocar una
   ficha abre el contenido renderizado, con un aire mínimo entre fichas.
+- v0.6.1: el hueco entre fichas no se veía (la lista ignora los
+  márgenes de sus ítems; ahora va como separador transparente),
+  «Lista y búsqueda» del menú va siempre a la lista de todas las
+  notas y fuera «Nueva nota» del menú principal (queda el botón
+  ➕ Nueva junto al buscador).
 
 * Pendiente
 
