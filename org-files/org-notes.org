@@ -44,6 +44,11 @@ cada vez que se abría.
   ~borrador.org~.
 - Sincronización incremental con caché local SQLite: solo descarga las
   notas cuyo SHA cambió; lectura y búsqueda funcionan sin conexión.
+  Se sincroniza sola cada vez que se abre la app (tras la huella), en
+  segundo plano; la manual queda en Ajustes.
+- Grafo de notas como el de la PWA: nodos con tamaño según conexiones,
+  aristas con flecha, layout de fuerzas, zoom con pellizco, tocar un
+  nodo resalta sus vecinos y doble toque abre la nota.
 - Autoactualización desde el propio repositorio de código
   (~version.json~ + APK en ~releases/~, con verificación SHA-256),
   comprobada al arrancar la app.
@@ -170,9 +175,20 @@ iterando sobre capturas del móvil.
   notas y fuera «Nueva nota» del menú principal (queda el botón
   ➕ Nueva junto al buscador).
 
+** v0.7.0 — Sincronización automática y grafo (24 dic)
+
+- Fuera «Sincronizar» del menú: el repositorio se sincroniza solo cada
+  vez que se abre la app, en segundo plano sin bloquear, y la vista se
+  refresca si hubo cambios.
+- Grafo nativo (Canvas, sin librerías) con el aspecto de la PWA:
+  layout de fuerzas determinista, huérfanas en anillo, arrastrar,
+  pellizcar para zoom, tocar resalta vecinos y doble toque abre la
+  nota; botón de encuadre.
+
 * Pendiente
 
-- Fase 3: grafo de notas, notas diarias, adjuntos e imágenes.
+- Fase 3: notas diarias, adjuntos e imágenes (el grafo llegó en la
+  v0.7.0).
 - Verificar en uso real: guardar/crear/borrar contra GitHub, diálogo
   de conflicto y recuperación de borrador tras cerrar la app.
 - Copia de seguridad de la clave de firma fuera del entorno de Muse.
