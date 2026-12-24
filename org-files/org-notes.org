@@ -153,6 +153,9 @@ iterando sobre capturas del móvil.
   blanco y negrita Markdown ~**así**~ reconocida.
 - v0.5.2: hueco antes del panel de backlinks (el margen se perdía al
   añadir la vista).
+- v0.5.3: los párrafos refluyen al ancho de pantalla (las líneas duras
+  del .org se unen con espacio) y sin cursivas espurias en rutas como
+  sherlockes/brain.
 
 * Pendiente
 
