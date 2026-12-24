@@ -1,0 +1,87 @@
+:PROPERTIES:
+:ID:       f46e99e9-23e5-48b2-a8f3-8ab5f1620759
+:END:
+#+title: hostmon
+#+STARTUP: overview
+#+date: 2026-12-24
+#+filetags: :project:docker:vps:
+#+TOC: headlines 2
+
+* Descripción
+
+HostMon es la webapp de monitorización de hosts que corre en un
+contenedor del VPS (ver [[id:c22a5560-308e-40a4-8d23-225f4211de19][vps config]]): FastAPI + SQLite, interfaz
+mobile-first, chequeos por ping (directo o vía Jump Host SSH en redes
+LAN remotas), SSH, ZeroTier, Tailscale/Headscale y WireGuard, con
+alertas por Telegram y recuperación automática de la IP local de un
+host a partir de su MAC guardada cuando el DHCP se la cambia.
+
+- Código: [[https://github.com/sherlockes/hostmon][github.com/sherlockes/hostmon]] (solo el contenedor; sin
+  información de hosts ni redes)
+- Proyecto en el VPS: =~/docker/hostmon=
+
+* Dónde vive la configuración
+
+La configuración no está en el repositorio de código; son cuatro
+piezas en el VPS:
+
+- ~data/hostmon.db~: SQLite en modo WAL con hosts, redes,
+  ubicaciones, ajustes e historial de eventos. Es el grueso de la
+  configuración.
+- ~.env~ (permisos 600): tokens de Telegram, Headscale y ZeroTier, y
+  parámetros de WireGuard y de chequeo.
+- Identidad SSH del usuario del VPS: el compose monta
+  =~/.ssh/id_ed25519= y =~/.ssh/known_hosts= dentro del contenedor;
+  el =~/.ssh/config= viene del repo de dotfiles.
+- Dependencias externas: red Docker ~proxy~ (externa, Nginx Proxy
+  Manager), contenedor Headscale y socket de tailscaled del host.
+
+* Copia de seguridad y recuperación
+
+Estrategia revisada el 2026-12-24: la copia diaria con restic de las
+04:00 (=~/restic-backup.sh=) respalda todo =~/docker= en un repo
+local (mismo disco, solo vale para borrados accidentales) y en un
+repo remoto en MEGA vía rclone, cifrado, con retención de 7 diarios,
+4 semanales y 6 mensuales. Verificado ese día que los snapshots
+contienen ~hostmon/.env~ y ~hostmon/data/hostmon.db~, así que ante
+la pérdida del VPS la configuración es recuperable desde MEGA.
+
+Huecos y decisiones:
+
+- *SQLite en caliente*: la DB se copia fichero a fichero sin snapshot
+  consistente; en modo WAL una copia a mitad de escritura podría
+  salir corrupta. Pendiente añadir un paso previo al backup que
+  genere una copia consistente (~sqlite3 .backup~ o ~VACUUM INTO~)
+  con ~PRAGMA integrity_check~ y aviso por Telegram si falla.
+- *Claves SSH*: =~/.ssh= queda fuera de la copia porque la fuente es
+  solo =~/docker=. La clave privada cliente
+  (=~/.ssh/id_ed25519=) es con la que HostMon entra en los Jump
+  Hosts; guardarla daría continuidad inmediata, pero no es
+  imprescindible: son 4 Jump Hosts y en un VPS nuevo se puede generar
+  una clave nueva y autorizar su pública en cada uno. Si el desastre
+  fuera un compromiso del VPS, tocaría rotarla y revocar la pública
+  antigua, no restaurarla. Las host keys del servidor
+  (=/etc/ssh/ssh_host_*=) cambiarán en cualquier caso y basta aceptar
+  la nueva huella. ~known_hosts~ es regenerable aceptando huellas.
+- *Contraseña de restic*: el archivo de configuración cifrado que se
+  guarda junto al repo se cifra con la misma contraseña; si solo
+  vive en el VPS, la copia remota es irrecuperable. Debe estar, junto
+  con el acceso a MEGA, en el gestor de contraseñas fuera del VPS.
+- *Export legible* (opcional): un JSON de hosts/redes/ubicaciones/
+  ajustes sin eventos, solo dentro de la copia cifrada, nunca en
+  GitHub porque lleva IPs y MACs.
+
+Orden de restauración en un VPS nuevo: clonar el repo, crear la red
+~proxy~, restaurar ~.env~ (600) y ~data/hostmon.db~, generar la
+clave SSH y autorizarla en los Jump Hosts (o restaurar la antigua si
+se decide guardarla), levantar proxy inverso/Headscale/Tailscale, y
+~docker compose up -d --build~ verificando chequeos y alertas. El
+procedimiento genérico está documentado en el README del repo.
+
+* Pendiente
+
+- Paso de copia consistente de SQLite previo al backup restic.
+- Prueba de restauración real de solo HostMon en una carpeta
+  temporal (DB abre y conteos cuadran).
+- Comprobar que la contraseña de restic y el acceso a MEGA están en
+  el gestor de contraseñas fuera del VPS.
