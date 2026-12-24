@@ -34,7 +34,8 @@ cada vez que se abría.
   bloques de código como en la PWA (cabecera con el lenguaje, botón
   Copiar, código rosa monoespaciado con scroll horizontal).
 - Lista y búsqueda (título, etiquetas, contenido y ruta) con barra de
-  etiquetas, en el menú ☰. Modo dos columnas lista+lector configurable.
+  etiquetas, en el menú ☰: fichas compactas sin botones, tocar una
+  abre la nota renderizada.
 - Edición completa contra GitHub: editar, crear (con :ID: de Org-Roam)
   y borrar notas, con borrador local persistente, aviso de cambios sin
   guardar y diálogo de conflicto si la nota cambió en remoto.
@@ -76,8 +77,8 @@ La propia app lo explica paso a paso en «¿Cómo consigo el token?».
 2. Elegir «conectar repositorio existente»: propietario, repositorio,
    rama (main), carpeta de notas (org-files) y el token.
 3. Sincronizar: descarga las notas a la caché local.
-4. En Ajustes, elegir la *nota de inicio* (raíz del árbol) y el modo
-   de dos columnas si se quiere.
+4. En Ajustes, elegir la *nota de inicio* (raíz del árbol). El árbol
+   va siempre a dos columnas.
 
 La configuración actual: sherlockes/brain, rama main, carpeta
 org-files, 58 notas sincronizadas.
@@ -156,6 +157,13 @@ iterando sobre capturas del móvil.
 - v0.5.3: los párrafos refluyen al ancho de pantalla (las líneas duras
   del .org se unen con espacio) y sin cursivas espurias en rutas como
   sherlockes/brain.
+
+** v0.6.0 — Sin opción de columnas, lista compacta (24 dic)
+
+- Fuera la opción de columnas en Ajustes: el árbol siempre a dos
+  columnas y la lista a pantalla completa.
+- Fichas de la lista más compactas, sin botones Ver/Editar: tocar una
+  ficha abre el contenido renderizado, con un aire mínimo entre fichas.
 
 * Pendiente
 
